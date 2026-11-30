@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f4e49e2456114fb9975ec20ede6542ae" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Doctors" Width="1.5" PointX="5.25" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.MedicalHistory" Width="1.5" PointX="7.5" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Operations" Width="1.5" PointX="10.5" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Patients" Width="1.5" PointX="8.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Positions" Width="1.5" PointX="3" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Roles" Width="1.5" PointX="5.25" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.ScientificTitles" Width="1.5" PointX="0.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.TreatmentSheet" Width="1.5" PointX="9.75" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Users" Width="1.5" PointX="7.5" PointY="6.375" IsExpanded="true" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Doctors__Positio__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Doctors__Scienti__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__MedicalHi__Docto__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Operation__Docto__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Users__DoctorID__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__MedicalHi__Opera__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__MedicalHi__Patie__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Treatment__Histo__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Operation__Patie__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Positions__Defau__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK__Users__RoleID__534D60F1" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="HospitalDataBaseModel.Medications" Width="1.5" PointX="3.375" PointY="0.875" />
+        <AssociationConnector Association="HospitalDataBaseModel.FK_TreatmentSheet_Medications" ManuallyRouted="true" >
+          <ConnectorPoint PointX="4.71875" PointY="2.47068359375" />
+          <ConnectorPoint PointX="4.71875" PointY="17.721898819488775" />
+          <ConnectorPoint PointX="8.0896875" PointY="17.721898819488775" />
+          <ConnectorPoint PointX="8.0896875" PointY="16.737597714843751" />
+          <ConnectorPoint PointX="9.75" PointY="16.737597714843751" />
+        </AssociationConnector>
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

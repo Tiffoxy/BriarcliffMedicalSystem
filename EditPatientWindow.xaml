@@ -1,0 +1,107 @@
+﻿<Window x:Class="WpfApp1.EditPatientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование пациента" Height="650" Width="480"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Georgia"
+        Background="#E8E2D2">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                <Border Width="100" Height="100" BorderBrush="#2C2A27" BorderThickness="1" Background="#E8E2D2" Margin="0,0,15,0">
+                    <Image Name="PatientPhoto" Stretch="UniformToFill">
+                        <Image.Source>
+                            <Binding Path="ClientPhotoPath">
+                                <Binding.TargetNullValue>
+                                    <ImageSource>/Res/picture.jpg</ImageSource>
+                                </Binding.TargetNullValue>
+                            </Binding>
+                        </Image.Source>
+                    </Image>
+                </Border>
+                <Button Name="ChangePhotoBtn" Content="Сменить фото" Click="ChangePhotoBtn_Click" 
+                        Width="150" Height="40" FontSize="14" VerticalAlignment="Center"
+                        Background="#4F5D4B" Foreground="#E8E2D2" BorderThickness="0"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" Text="Фамилия:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+            <TextBox Grid.Row="2" Name="TBLastName" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5" Margin="0,0,0,10"/>
+
+            <TextBlock Grid.Row="3" Text="Имя:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+            <TextBox Grid.Row="4" Name="TBFirstName" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5" Margin="0,0,0,10"/>
+
+            <TextBlock Grid.Row="5" Text="Отчество:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+            <TextBox Grid.Row="6" Name="TBPatronymic" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5" Margin="0,0,0,10"/>
+
+            <StackPanel Grid.Row="7" Orientation="Horizontal" Margin="0,10,0,10">
+                <StackPanel>
+                    <TextBlock Text="Город:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <TextBox Name="TBCity" Width="120" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                </StackPanel>
+                <StackPanel Margin="15,0,0,0">
+                    <TextBlock Text="Дата рождения:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <DatePicker Name="DPBirthDate" Width="130" Height="30"/>
+                </StackPanel>
+                <StackPanel Margin="15,0,0,0">
+                    <TextBlock Text="Пол:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <ComboBox Name="CBGender" Width="120" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34">
+                        <ComboBoxItem Content="Мужской"/>
+                        <ComboBoxItem Content="Женский"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="8" Orientation="Horizontal" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Паспорт (серия и номер):" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Name="TBPassportSeries" Width="60" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                        <TextBlock Text=" " VerticalAlignment="Center"/>
+                        <TextBox Name="TBPassportNumber" Width="90" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="15,0,0,0">
+                    <TextBlock Text="Полис ОМС:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <TextBox Name="TBPolicyNumber" Width="160" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="9" Orientation="Horizontal" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="ИНН:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <TextBox Name="TBINN" Width="150" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                </StackPanel>
+                <StackPanel Margin="15,0,0,0">
+                    <TextBlock Text="Телефон:" FontSize="16" Foreground="#5A2A33" Margin="0,0,0,5"/>
+                    <TextBox Name="TBPhone" Width="150" Height="30" Background="#F5EFE6" BorderBrush="#8C2B34" Foreground="#2C2A27" Padding="5"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="13" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button Name="DeleteBtn" Content="Удалить" Click="DeleteBtn_Click" 
+                Width="130" Height="40" FontSize="16" Margin="0,0,10,0"
+                Background="#8C2B34" Foreground="#E8E2D2" BorderThickness="0" Visibility="Collapsed"/>
+                <Button Name="SaveBtn" Content="Сохранить" Click="SaveBtn_Click" 
+                Width="150" Height="40" FontSize="16"
+                Background="#4F5D4B" Foreground="#E8E2D2" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,78 @@
+﻿<Page x:Class="WpfApp1.MedicalHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="История болезни" FontFamily="Georgia" Background="#E8E2D2">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Name="PatientNameText" FontSize="26" FontWeight="Bold" Foreground="#2C2A27"/>
+            <TextBlock Text="ИСТОРИЯ БОЛЕЗНИ" FontSize="16" FontStyle="Italic" Foreground="#8C2B34"/>
+        </StackPanel>
+
+        <Button Grid.Row="1" Name="AddHistoryBtn" Content="Добавить запись" Click="AddHistoryBtn_Click" 
+                Width="200" Height="40" FontSize="16" HorizontalAlignment="Left" Margin="0,0,0,15"
+                Background="#4F5D4B" Foreground="#E8E2D2" BorderThickness="0"/>
+
+        <ListView Grid.Row="2" Name="HistoryListView" Background="Transparent" BorderThickness="0"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#F5EFE6" BorderBrush="#8C2B34" BorderThickness="2" 
+                            CornerRadius="2" Margin="0,5,0,5" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"></ColumnDefinition>
+                                <ColumnDefinition Width="2*"></ColumnDefinition>
+                                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Margin="0,0,10,0">
+                                <TextBlock FontSize="12" Foreground="#8C2B34" FontWeight="Bold" FontStyle="Italic" Text="ДИАГНОЗ"/>
+                                <TextBlock FontSize="18" FontWeight="Bold" Foreground="#2C2A27" Text="{Binding Diagnosis}" TextWrapping="Wrap" Margin="0,2,0,5"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Вид лечения: " Foreground="#5A2A33" FontSize="14"/>
+                                    <TextBlock Text="{Binding TreatmentType}" Foreground="#2C2A27" FontWeight="Bold" FontSize="14"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Дата начала: " Foreground="#5A2A33" FontSize="14"/>
+                                    <TextBlock Text="{Binding IllnessDate, StringFormat=dd.MM.yyyy}" Foreground="#2C2A27" FontSize="14"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Дата выздоровления: " Foreground="#5A2A33" FontSize="14"/>
+                                    <TextBlock Text="{Binding CureDate, StringFormat=dd.MM.yyyy, TargetNullValue='—'}" Foreground="#2C2A27" FontSize="14"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Margin="0,0,10,0">
+                                <TextBlock FontSize="12" Foreground="#8C2B34" FontWeight="Bold" FontStyle="Italic" Text="ЛЕЧАЩИЙ ВРАЧ"/>
+                                <TextBlock FontSize="16" Foreground="#2C2A27" FontWeight="Bold" TextWrapping="Wrap" Margin="0,2,0,0">
+                                    <Run Text="{Binding Doctors.LastName}"/>
+                                    <Run Text=" "/>
+                                    <Run Text="{Binding Doctors.FirstName}"/>
+                                    <Run Text=" "/>
+                                    <Run Text="{Binding Doctors.Patronymic}"/>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <Button Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" Content="Редактировать" Click="EditHistoryBtn_Click" 
+                                    Width="150" Height="35" FontSize="14" VerticalAlignment="Center"
+                                    Background="#4F5D4B" Foreground="#E8E2D2" BorderThickness="0"
+                                    Tag="{Binding}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
