@@ -29,10 +29,10 @@ ORM: Entity Framework (Database First)
 
 1.  База данных:
     Откройте MS SQL Server Management Studio (SSMS).
-    Выполните скрипт BriarcliffMedicalSystemScript.sq` для создания базы данных HospitalDataBase.
+    Выполните скрипт `BriarcliffMedicalSystemScript.sq` для создания базы данных `HospitalDataBase`.
 2.  Строка подключения:
-    Откройте файл App.config в проекте.
-    Проверьте строку подключения (connectionString). Убедитесь, что Data Source указывает на ваш сервер SQL.
+    Откройте файл `App.config` в проекте.
+    Проверьте строку подключения (`connectionString`). Убедитесь, что `Data Source` указывает на ваш сервер SQL.
 3.  Запуск:
     Откройте решение (`.sln`) в Visual Studio.
     Восстановите NuGet-пакеты (ПКМ по решению -> Restore NuGet Packages).
